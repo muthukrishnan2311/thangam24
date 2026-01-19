@@ -2,15 +2,16 @@ import React from "react";
 import AddCoffee from "./components/AddCoffee";
 import CoffeeList from "./components/CoffeeList";
 import Billing from "./components/Billing";
+import "./App.css";
 
 function App() {
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>☕ Coffee Shop Billing System</h1>
+    <div className="app-container">
+      <header className="header">
+        <h1>☕ Coffee Shop Billing System</h1>
+      </header>
       <AddCoffee />
-      <hr />
       <CoffeeList />
-      <hr />
       <Billing />
     </div>
   );

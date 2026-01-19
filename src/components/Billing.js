@@ -14,31 +14,36 @@ function Billing() {
   const total = items.reduce((sum, item) => sum + item.price, 0);
 
   return (
-    <div>
+    <div className="card billing fade-in">
       <h2>Billing</h2>
-      <input
-        type="text"
-        placeholder="Item Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-      <input
-        type="number"
-        placeholder="Price"
-        value={price}
-        onChange={(e) => setPrice(e.target.value)}
-      />
-      <button onClick={addItem}>Add to Bill</button>
+      <div className="controls">
+        <input
+          className="input"
+          type="text"
+          placeholder="Item Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <input
+          className="input"
+          type="number"
+          placeholder="Price"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+        />
+        <button className="btn secondary" onClick={addItem}>Add to Bill</button>
+      </div>
 
       <ul>
         {items.map((item, index) => (
-          <li key={index}>
-            {item.name} - ${item.price}
+          <li key={index} className="coffee-item">
+            <div style={{fontWeight:600}}>{item.name}</div>
+            <div className="muted">${item.price}</div>
           </li>
         ))}
       </ul>
 
-      <h3>Total: ${total.toFixed(2)}</h3>
+      <div className="total">Total: ${total.toFixed(2)}</div>
     </div>
   );
 }

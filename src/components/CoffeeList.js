@@ -11,12 +11,13 @@ function CoffeeList() {
   }, []);
 
   return (
-    <div>
+    <div className="card coffee-list fade-in">
       <h2>Coffee List</h2>
       <ul>
         {coffees.map((c) => (
-          <li key={c.id}>
-            {c.name} - ${c.price}
+          <li key={c.id} className="coffee-item">
+            <div style={{fontWeight:700}}>{c.name}</div>
+            <div className="muted">${c.price}</div>
           </li>
         ))}
       </ul>
